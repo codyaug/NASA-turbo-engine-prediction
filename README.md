@@ -39,3 +39,6 @@ Model performance is compared based on accuracy and precision scores. Random For
 
 Predictive maintenance is crucial for industries to minimize downtime and increase operational efficiency. In this project, Random Forest and Neural Network models have demonstrated high accuracy and precision in predicting equipment failures. As a next step, the selected models can be deployed in real-time systems for continuous monitoring. Additionally, further tuning and optimization can be performed to enhance the models' performance. Continuous data collection and model retraining are essential to adapt to changing operational conditions and ensure the effectiveness of predictive maintenance strategies.
 
+## Evaluation Considerations
+
+The 30-cycle target is a proxy for an approaching failure rather than a prediction of the exact failure time. For a deployment-oriented evaluation, split observations by engine identifier rather than randomly by individual sensor rows, so the same engine does not appear in both training and test sets. Fit preprocessing only on training data. Report recall, precision, and the confusion matrix alongside accuracy to assess missed warnings and false alarms. These are recommended validation steps, not claims about experiments already performed.
