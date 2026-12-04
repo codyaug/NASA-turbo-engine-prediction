@@ -1,41 +1,35 @@
-# Predictive Maintenance using Machine Learning Models
+# Turbofan Engine Predictive Maintenance
 
-## Project Overview
+A machine learning study of turbofan engine sensor data, exploring early warning of impending failure using the NASA C-MAPSS FD001 benchmark.
 
-This project focuses on predictive maintenance by utilizing machine learning models to predict equipment failures in advance. The dataset used contains operational parameters and sensor readings from machines. The goal is to predict whether a machine is likely to fail within a certain timeframe, allowing for proactive maintenance and minimizing downtime.
+## Problem
 
-## Data Loading and Preprocessing
+Given operational settings and sensor measurements for an engine cycle, classify whether the engine is within its final 30 cycles. This is an experimental predictive maintenance baseline.
 
-The dataset is loaded from a text file, and unnecessary columns (26 and 27) are removed. The columns are then renamed for better understanding of the data. Basic exploratory data analysis is performed to understand the data distribution.
+## Approach
 
-## Exploratory Data Analysis (EDA)
+- Load cycle-level operating settings and 21 sensor measurements.
+- Derive the binary target from each engine's remaining observed cycles.
+- Compare logistic regression, decision tree, random forest, and a Keras neural network.
+- Evaluate accuracy and precision and visualize model comparisons.
 
-1. **Dataset Shape and Columns**: The dataset consists of 20631 rows and 26 columns. The columns represent various operational parameters and sensor readings.
-2. **Descriptive Statistics**: Statistical summary of the dataset provides insights into the central tendency and dispersion of the features.
-3. **Missing Values**: There are no missing values in the dataset.
-4. **Distribution of Cycles**: A histogram is plotted to visualize the distribution of cycle counts.
-5. **Correlation Heatmap**: A heatmap is generated to understand the correlations between different features, which helps in feature selection.
+## Run the notebook
 
-## Feature Engineering
+1. Use a Python environment with Jupyter, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, and a TensorFlow-backed Keras installation.
+2. Obtain the NASA C-MAPSS FD001 training dataset from its authorized distribution and place `train_FD001.txt` at `data/train_FD001.txt` relative to the repository root.
+3. Open [NASA turbo engine prediction.ipynb](NASA%20turbo%20engine%20prediction.ipynb) from the repository root and execute the cells in order.
 
-The target variable, 'failed', is created based on a threshold of remaining cycles. If the remaining cycles are less than or equal to 30, the machine is labeled as 'failed' (1), otherwise 'not failed' (0).
+The notebook uses a relative dataset path and contains no saved execution outputs. Dependency versions and end-to-end execution have yet to be revalidated.
 
-## Model Selection and Training
+## Evaluation and limitations
 
-Four different machine learning models are trained and evaluated:
+The original notebook uses a seeded random split of individual observations and scales features using training-set statistics. Because observations from the same engine can appear in both partitions, its metrics should be interpreted as exploratory results. A more rigorous evaluation should hold out entire engine units, report precision, recall, F1 and precision-recall AUC, and reserve an independent test set for final evaluation.
 
-1. **Logistic Regression**
-2. **Decision Tree Classifier**
-3. **Random Forest Classifier**
-4. **Neural Network (Keras)**
+No production readiness or independently reproduced performance is claimed.
 
-The dataset is split into training and testing sets. Features are scaled using StandardScaler. Each model is trained and evaluated on accuracy and precision scores.
+## Engineering roadmap
 
-## Model Comparison
-
-Model performance is compared based on accuracy and precision scores. Random Forest and Neural Network models show the highest accuracy and precision, making them suitable choices for predictive maintenance in this scenario.
-
-## Conclusion and Future Steps
-
-Predictive maintenance is crucial for industries to minimize downtime and increase operational efficiency. In this project, Random Forest and Neural Network models have demonstrated high accuracy and precision in predicting equipment failures. As a next step, the selected models can be deployed in real-time systems for continuous monitoring. Additionally, further tuning and optimization can be performed to enhance the models' performance. Continuous data collection and model retraining are essential to adapt to changing operational conditions and ensure the effectiveness of predictive maintenance strategies.
-
+- Introduce an engine-level evaluation split and a reproducible dependency specification.
+- Extract training and inference into testable Python modules.
+- Add model artifact versioning, input validation, and automated tests.
+- Benchmark an inference API before considering deployment.
