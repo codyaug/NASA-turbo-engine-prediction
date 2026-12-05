@@ -27,9 +27,20 @@ The original notebook uses a seeded random split of individual observations and 
 
 No production readiness or independently reproduced performance is claimed.
 
+## Reproducible offline baseline
+
+For a lightweight logistic-regression evaluation without TensorFlow or Jupyter, use Python 3.11 or newer:
+
+```bash
+python -m pip install -r requirements-baseline.txt
+python evaluate_baseline.py data/train_FD001.txt
+```
+
+This entry point splits by engine unit before fitting the scaler and classifier, and reports accuracy, precision, recall, F1 and average precision. The split and data-loading pipeline passed a synthetic-data smoke test (eight training engines and two held-out engines). This verifies execution and split behavior, not real FD001 performance; benchmark validation remains pending.
+
 ## Engineering roadmap
 
-- Introduce an engine-level evaluation split and a reproducible dependency specification.
+- Validate the engine-level baseline on the actual FD001 benchmark and independently reproduce metrics.
 - Extract training and inference into testable Python modules.
 - Add model artifact versioning, input validation, and automated tests.
 - Benchmark an inference API before considering deployment.
