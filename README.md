@@ -38,9 +38,19 @@ python evaluate_baseline.py data/train_FD001.txt
 
 This entry point splits by engine unit before fitting the scaler and classifier, and reports accuracy, precision, recall, F1 and average precision. The split and data-loading pipeline passed a synthetic-data smoke test (eight training engines and two held-out engines). This verifies execution and split behavior, not real FD001 performance; benchmark validation remains pending.
 
+## Offline inference
+
+After installing the baseline dependencies, obtain a separate FD001 observation file and run:
+
+```bash
+python predict_baseline.py data/train_FD001.txt data/test_FD001.txt > predictions.csv
+```
+
+The command fits a fresh logistic regression pipeline on complete run-to-failure training trajectories and emits `unit`, `cycle`, and `near_failure_score` columns. Scores are experimental classification probabilities, not remaining useful life estimates or certified maintenance decisions. Use genuinely independent observations; different filenames alone do not establish independence. The inference entry point has not yet been runtime-validated.
+
 ## Engineering roadmap
 
 - Validate the engine-level baseline on the actual FD001 benchmark and independently reproduce metrics.
-- Extract training and inference into testable Python modules.
+- Add offline regression tests for the standalone inference entry point.
 - Add model artifact versioning, input validation, and automated tests.
 - Benchmark an inference API before considering deployment.
