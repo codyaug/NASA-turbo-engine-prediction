@@ -46,11 +46,19 @@ After installing the baseline dependencies, obtain a separate FD001 observation 
 python predict_baseline.py data/train_FD001.txt data/test_FD001.txt > predictions.csv
 ```
 
-The command fits a fresh logistic regression pipeline on complete run-to-failure training trajectories and emits `unit`, `cycle`, and `near_failure_score` columns. Scores are experimental classification probabilities, not remaining useful life estimates or certified maintenance decisions. Use genuinely independent observations; different filenames alone do not establish independence. The inference entry point has not yet been runtime-validated.
+The command fits a fresh logistic regression pipeline on complete run-to-failure training trajectories and emits `unit`, `cycle`, and `near_failure_score` columns. Scores are experimental classification probabilities, not remaining useful life estimates or certified maintenance decisions. Use genuinely independent observations; different filenames alone do not establish independence. Six offline runtime checks passed using synthetic data, including deterministic output, schema and probability bounds, and rejection of invalid inputs. These checks do not establish benchmark accuracy or validate the pinned dependency environment.
+
+Run the committed regression suite from the repository root:
+
+```bash
+python -m unittest test_predict_baseline
+```
+
+The committed suite uses synthetic data and requires no external dataset. Its execution is pending independent verification.
 
 ## Engineering roadmap
 
 - Validate the engine-level baseline on the actual FD001 benchmark and independently reproduce metrics.
-- Add offline regression tests for the standalone inference entry point.
+- Execute the committed inference regression suite in the pinned environment.
 - Add model artifact versioning, input validation, and automated tests.
 - Benchmark an inference API before considering deployment.
